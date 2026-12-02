@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>รายการคำสั่งซื้อ | Body Scent</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+    .orders-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.92rem; }
+    .orders-table th,
+    .orders-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .orders-table thead th {
+      font-family: var(--font-serif-th);
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--cream);
+      white-space: nowrap;
+    }
+    .orders-table tbody tr:last-child td { border-bottom: 0; }
+    .orders-table td:first-child { white-space: nowrap; color: var(--beige-deep); }
+    .orders-table td:nth-child(5) { white-space: nowrap; color: var(--accent-deep); }
+    .table-note { margin-top: var(--space-2); font-size: 0.82rem; color: var(--beige-deep); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Body Scent</a>
+      <ul class="nav">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="product.html">สินค้า</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head page-head">
+          <h1>รายการคำสั่งซื้อ</h1>
+          <hr class="rule">
+          <p>เรียงจากคำสั่งซื้อล่าสุดขึ้นก่อน</p>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ordersTable" class="orders-table">
+            <thead>
+              <tr>
+                <th>วันเวลา</th>
+                <th>ชื่อลูกค้า</th>
+                <th>เบอร์โทร/Line</th>
+                <th>รายการสินค้า</th>
+                <th>จำนวนเงินรวม</th>
+                <th>หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="brand">Body Scent</span>
+      <p>เติมเสน่ห์ตาม Mood ในแบบที่เป็นคุณ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

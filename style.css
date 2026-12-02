@@ -1,0 +1,452 @@
+/* ==========================================================
+   Body Scent — Premium minimal theme
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Thai:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Base palette: white – cream – deep beige */
+  --white: #fefdfb;
+  --cream: #f7f2e9;
+  --sand: #ebe2d2;
+  --beige-deep: #8a785f;
+  --ink: #2c2620;
+  --ink-soft: #5e5548;
+
+  /* Accent: soft gold / bronze */
+  --accent: #a68657;
+  --accent-deep: #866a41;
+  --accent-soft: #d9c7a3;
+
+  /* Lines */
+  --line: rgba(44, 38, 32, 0.16);
+  --line-strong: rgba(44, 38, 32, 0.55);
+
+  /* Mood colors (small touches only — never full backgrounds) */
+  --mood-fresh: #3d5a45;
+  --mood-sweet: #7c5d8c;
+  --mood-confident: #3f4c5c;
+  --mood-romance: #b96b6b;
+  --mood: var(--accent);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-serif-th: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+}
+
+/* Apply a mood to any element: <article data-mood="fresh"> */
+[data-mood="fresh"]     { --mood: var(--mood-fresh); }
+[data-mood="sweet"]     { --mood: var(--mood-sweet); }
+[data-mood="confident"] { --mood: var(--mood-confident); }
+[data-mood="romance"]   { --mood: var(--mood-romance); }
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; line-height: 1.12; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.35rem; }
+
+p { margin: 0 0 var(--space-2); color: var(--ink-soft); }
+
+:focus-visible {
+  outline: 1px solid var(--accent-deep);
+  outline-offset: 4px;
+}
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.section { padding: var(--space-6) 0; }
+.section--cream { background: var(--cream); }
+.section--sand  { background: var(--sand); }
+
+.section-head {
+  max-width: 34rem;
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+
+.section-head p { font-family: var(--font-serif-th); font-weight: 300; }
+
+/* Thin gold divider */
+.rule {
+  width: 3rem;
+  height: 1px;
+  margin: var(--space-3) auto;
+  background: var(--accent);
+  border: 0;
+}
+
+.text-center { text-align: center; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(254, 253, 251, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.nav a {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.nav a:hover { color: var(--accent-deep); border-color: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: var(--space-7) 0 var(--space-6);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+  text-align: center;
+}
+
+.hero p {
+  max-width: 32rem;
+  margin: var(--space-3) auto var(--space-4);
+  font-family: var(--font-serif-th);
+  font-size: 1.1rem;
+}
+
+/* ---------- Buttons: thin line, soft dark ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.6rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.btn--solid:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.btn--small { padding: 0.6rem 1.5rem; font-size: 0.85rem; }
+
+/* ---------- Filter chips (mood / type) ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.chip:hover { border-color: var(--line-strong); color: var(--ink); }
+
+.chip[aria-pressed="true"],
+.chip.is-active {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Small mood dot — the only place mood color appears in chips */
+.mood-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mood);
+  flex-shrink: 0;
+}
+
+/* ---------- Product grid & cards ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+}
+
+.product-card__image {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.product-card:hover .product-card__image img { transform: scale(1.03); }
+
+.product-card__body { padding: var(--space-3) 0 0; }
+
+/* Mood color appears only as a short line under the title */
+.product-card__title {
+  position: relative;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  font-family: var(--font-serif-th);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.product-card__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--mood);
+}
+
+.product-card__meta {
+  margin-bottom: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--beige-deep);
+}
+
+.product-card__desc {
+  min-height: 3.6em;
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  letter-spacing: 0.03em;
+}
+
+.product-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Mood section titles (small mood touch) ---------- */
+.mood-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--space-2);
+}
+
+.mood-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2rem;
+  height: 2px;
+  background: var(--mood);
+  transform: translateX(-50%);
+}
+
+/* Optional icon wrapper with mood-colored line icon */
+.mood-icon { color: var(--mood); stroke: currentColor; }
+
+/* ---------- Generic bordered box (feature / story blocks) ---------- */
+.panel {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: var(--space-5) 0;
+  background: var(--ink);
+  color: var(--sand);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.site-footer p { color: var(--sand); margin: 0; }
+.site-footer a { border-bottom: 1px solid var(--accent); }
+.site-footer .brand { display: block; margin-bottom: var(--space-2); color: var(--white); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr; gap: var(--space-3); }
+  .grid-2 { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-5: 3rem;
+    --space-6: 4.5rem;
+    --space-7: 5.5rem;
+  }
+
+  body { font-size: 0.97rem; }
+  .container { padding: 0 var(--space-2); }
+
+  .site-header .container { min-height: 4rem; }
+  .nav { gap: var(--space-3); font-size: 0.85rem; }
+  .brand { font-size: 1.3rem; }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-2);
+  }
+
+  .product-card__desc { display: none; }
+  .product-card__foot { flex-direction: column; align-items: flex-start; }
+  .product-card__foot .btn { width: 100%; text-align: center; }
+
+  .btn { padding: 0.85rem 2rem; }
+  .panel { padding: var(--space-3); }
+}
+
+@media (max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
